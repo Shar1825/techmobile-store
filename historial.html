@@ -5,8 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mis Compras - TechMobile Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{ --page-bg: #fbf7ef; --card-bg: #ffffff; }
+    .page-bg{ background-color: var(--page-bg) !important; }
+    .card-bg{ background-color: var(--card-bg); }
+  </style>
 </head>
-<body class="bg-gray-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="page-bg text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Herramientas de Accesibilidad -->
+  <aside class="bg-slate-900 text-white px-6 py-2 flex justify-between items-center text-xs" aria-label="Herramientas de accesibilidad">
+    <span>♿ Accesibilidad TechMobile</span>
+    <div class="flex gap-2">
+      <button id="btn-text-size" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded font-bold min-w-[36px] min-h-[36px]" aria-label="Aumentar texto">A+</button>
+      <button id="btn-contrast" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-label="Alto contraste">◐ Contraste</button>
+      <button id="btn-font" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-pressed="false" aria-label="Fuente legible">Aa</button>
+      <select id="select-rate" aria-label="Velocidad de lectura" class="bg-slate-700 text-white rounded px-2 py-1 text-xs">
+        <option value="0.8">Lenta</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.2">Rápida</option>
+      </select>
+      <button id="btn-speak" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-pressed="false" aria-label="Escuchar contenido de la página">Escuchar</button>
+    </div>
+  </aside>
 
   <!-- Header -->
   <header class="bg-white border-b border-gray-200">
@@ -121,8 +142,8 @@
         <ul class="flex gap-6 text-sm font-medium">
           <li><a href="index.html" class="py-2 text-slate-600 hover:text-blue-900">Inicio</a></li>
           <li><a href="catalogo.html" class="py-2 text-blue-900 font-bold border-b-4 border-blue-900" aria-current="page">Tienda</a></li>
-          <li><a href="#" class="py-2 text-slate-600 hover:text-blue-900">Ofertas</a></li>
-          <li><a href="#" class="py-2 text-slate-600 hover:text-blue-900">Ayuda</a></li>
+          <li><a href="ofertas.html" class="py-2 text-slate-600 hover:text-blue-900">Ofertas</a></li>
+          <li><a href="ayuda.html" class="py-2 text-slate-600 hover:text-blue-900">Ayuda</a></li>
         </ul>
       </nav>
     </div>

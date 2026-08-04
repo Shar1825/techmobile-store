@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda - TechMobile Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{ --page-bg: #fbf7ef; --card-bg: #ffffff; }
+    .page-bg{ background-color: var(--page-bg) !important; }
+    .card-bg{ background-color: var(--card-bg); }
+  </style>
+</head>
+<body class="page-bg text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <aside class="bg-slate-900 text-white px-6 py-2 flex justify-between items-center text-xs" aria-label="Herramientas de accesibilidad">
+    <span>♿ Accesibilidad TechMobile</span>
+    <div class="flex gap-2">
+      <button id="btn-text-size" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded font-bold min-w-[36px] min-h-[36px]" aria-label="Aumentar texto">A+</button>
+      <button id="btn-contrast" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-label="Alto contraste">◐</button>
+      <button id="btn-font" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-pressed="false" aria-label="Fuente legible">Aa</button>
+      <select id="select-rate" aria-label="Velocidad de lectura" class="bg-slate-700 text-white rounded px-2 py-1 text-xs">
+        <option value="0.8">Lenta</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.2">Rápida</option>
+      </select>
+      <button id="btn-speak" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 rounded min-w-[36px] min-h-[36px]" aria-pressed="false" aria-label="Escuchar contenido de la página">Escuchar</button>
+    </div>
+  </aside>
+
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="text-xl font-bold text-blue-900">TechMobile Store</a>
+        <nav aria-label="Navegación principal">
+          <ul class="flex gap-6 text-sm font-medium">
+            <li><a href="index.html" class="py-2 text-slate-600 hover:text-blue-900">Inicio</a></li>
+            <li><a href="catalogo.html" class="py-2 text-slate-600 hover:text-blue-900">Tienda</a></li>
+            <li><a href="ofertas.html" class="py-2 text-slate-600 hover:text-blue-900">Ofertas</a></li>
+            <li><a href="ayuda.html" class="py-2 text-blue-900 font-bold border-b-4 border-blue-900" aria-current="page">Ayuda</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="carrito.html" class="p-2 text-slate-700 hover:text-blue-900 relative flex items-center gap-1 font-bold" aria-label="Ver carrito">
+          🛒 <span class="cart-badge bg-blue-900 text-white text-xs font-bold rounded-full px-2 py-0.5">0</span>
+        </a>
+        <a href="login.html" class="text-sm font-semibold text-blue-900 hover:underline">Iniciar Sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-12 flex-1 w-full">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900">Centro de Ayuda</h1>
+      <p class="text-slate-600">Guías, preguntas frecuentes y soporte para usar TechMobile Store.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <aside class="col-span-1">
+        <div class="bg-white card-bg border border-gray-200 rounded-xl p-4 shadow-sm">
+          <h2 class="font-bold text-lg mb-2">¿Necesitas ayuda rápida?</h2>
+          <ul class="text-sm text-slate-700 space-y-2">
+            <li><a href="#faq" class="text-blue-900 font-semibold hover:underline">Preguntas Frecuentes</a></li>
+            <li><a href="#guia" class="text-blue-900 font-semibold hover:underline">Guía rápida de compra</a></li>
+            <li><a href="#accesibilidad" class="text-blue-900 font-semibold hover:underline">Accesibilidad</a></li>
+            <li><a href="#contacto" class="text-blue-900 font-semibold hover:underline">Contacto y soporte</a></li>
+          </ul>
+        </div>
+
+        <div class="bg-white card-bg border border-gray-200 rounded-xl p-4 shadow-sm mt-4">
+          <h3 class="font-bold mb-2">Atención</h3>
+          <p class="text-sm text-slate-600">Si requieres asistencia especial para configurar tu dispositivo, contáctanos y te ayudamos a configurarlo paso a paso.</p>
+        </div>
+      </aside>
+
+      <section class="col-span-2 space-y-6">
+        <article id="faq" class="bg-white card-bg border border-gray-200 rounded-xl p-6 shadow-sm">
+          <h2 class="text-2xl font-bold mb-3">Preguntas Frecuentes (FAQ)</h2>
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <h3 class="font-semibold">¿Cómo creo una cuenta?</h3>
+              <p class="text-sm">Ve a <a href="registro.html" class="text-blue-900 hover:underline">Crear Cuenta</a>, completa el formulario y serás redirigido al inicio.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold">¿Cómo añado productos al carrito?</h3>
+              <p class="text-sm">En la página de catálogo o en las ofertas, haz clic en <strong>Añadir al Carrito</strong> o <strong>Comprar ahora</strong>. El carrito se guarda localmente en tu navegador.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold">¿Puedo pagar sin crear cuenta?</h3>
+              <p class="text-sm">Por seguridad y para llevar historial de compras, recomendamos crear una cuenta. Si intentas acceder al carrito sin iniciar sesión serás redirigido a iniciar sesión o registrarte.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="guia" class="bg-white card-bg border border-gray-200 rounded-xl p-6 shadow-sm">
+          <h2 class="text-2xl font-bold mb-3">Guía rápida de compra</h2>
+          <ol class="list-decimal list-inside space-y-2 text-slate-700">
+            <li>Explora el <a href="catalogo.html" class="text-blue-900 hover:underline">Catálogo</a> o las <a href="ofertas.html" class="text-blue-900 hover:underline">Ofertas</a>.</li>
+            <li>Añade productos al carrito.</li>
+            <li>Revisa el resumen y procede al pago desde el carrito.</li>
+            <li>Recibirás confirmación por correo (simulado en esta demo).</li>
+          </ol>
+        </article>
+
+        <article id="accesibilidad" class="bg-white card-bg border border-gray-200 rounded-xl p-6 shadow-sm">
+          <h2 class="text-2xl font-bold mb-3">Accesibilidad</h2>
+          <p class="text-slate-700 mb-2">TechMobile Store incluye herramientas para mejorar la experiencia:</p>
+          <ul class="list-disc list-inside text-slate-700 space-y-1">
+            <li>Botón <strong>A+</strong> para aumentar tamaño de letra.</li>
+            <li>Modo de alto contraste disponible en la esquina superior.</li>
+            <li>Etiquetas ARIA y enfoque visible en controles interactivos.</li>
+          </ul>
+        </article>
+
+        <article id="contacto" class="bg-white card-bg border border-gray-200 rounded-xl p-6 shadow-sm">
+          <h2 class="text-2xl font-bold mb-3">Contacto y Soporte</h2>
+          <p class="text-slate-700">Si tienes algún problema, puedes:</p>
+          <ul class="list-inside list-none mt-2 space-y-2 text-slate-700">
+            <li>Email: <a href="mailto:soporte@techmobile.store" class="text-blue-900 hover:underline">soporte@techmobile.store</a></li>
+            <li>Teléfono (simulado): <strong>01-800-TECH-MOB</strong></li>
+            <li>Horario: Lunes a Viernes, 9:00 - 18:00</li>
+          </ul>
+
+          <div class="mt-4">
+            <label for="issue" class="block text-sm font-bold text-slate-700 mb-2">Describe tu problema</label>
+            <textarea id="issue" rows="4" class="w-full rounded-lg border border-gray-300 p-3" placeholder="Escribe aquí... (demo, no se enviará)"></textarea>
+            <div class="mt-3 flex gap-2">
+              <button id="send-issue" class="bg-blue-900 text-white px-4 py-2 rounded-lg">Enviar (simulado)</button>
+              <button id="clear-issue" class="border border-gray-300 px-4 py-2 rounded-lg">Limpiar</button>
+            </div>
+            <p id="issue-msg" class="text-sm text-green-700 mt-2 hidden">Gracias — tu mensaje ha sido recibido (simulado).</p>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 py-6 text-center text-sm border-t border-slate-800">
+    <p>© 2026 TechMobile Store - Tienda de Celulares Accesible.</p>
+  </footer>
+
+  <script>
+    document.getElementById('send-issue')?.addEventListener('click', function(){
+      document.getElementById('issue-msg').classList.remove('hidden');
+      setTimeout(()=> document.getElementById('issue-msg').classList.add('hidden'), 4000);
+    });
+    document.getElementById('clear-issue')?.addEventListener('click', function(){
+      const t = document.getElementById('issue'); if(t) t.value = '';
+    });
+  </script>
+
+</body>
+</html>

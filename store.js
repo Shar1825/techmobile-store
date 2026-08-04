@@ -111,26 +111,30 @@ function renderCartPage() {
   cart.forEach(item => {
     const itemTotal = item.price * item.quantity;
     subtotal += itemTotal;
-
     html += `
-      <article class="bg-white p-4 rounded-xl border border-gray-200 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-2xl">${item.img}</div>
+      <article class="bg-white p-4 rounded-xl border border-gray-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center shadow-sm">
+        <div class="flex items-center gap-4 col-span-2">
+          <div class="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center text-3xl">${item.img}</div>
           <div>
-            <h2 class="font-bold text-slate-900">${item.name}</h2>
+            <h2 class="font-bold text-slate-900 text-lg">${item.name}</h2>
             <p class="text-xs text-slate-500">${item.desc}</p>
-            <p class="font-bold text-slate-900 mt-1">${formatMXN(item.price)} MXN</p>
+            <p class="text-sm text-slate-700 mt-2">Precio unitario: <span class="font-bold">${formatMXN(item.price)} MXN</span></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-4">
-          <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-gray-50">
-            <button onclick="updateQuantity('${item.id}', -1)" class="px-3 py-1 hover:bg-gray-200 font-bold min-h-[44px] min-w-[44px]">-</button>
-            <span class="px-3 font-bold text-sm">${item.quantity}</span>
-            <button onclick="updateQuantity('${item.id}', 1)" class="px-3 py-1 hover:bg-gray-200 font-bold min-h-[44px] min-w-[44px]">+</button>
+        <div class="flex items-center justify-between md:justify-end gap-4">
+          <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-gray-50" role="group" aria-label="Controles de cantidad">
+            <button onclick="updateQuantity('${item.id}', -1)" aria-label="Disminuir cantidad de ${item.name}" class="px-3 py-1 hover:bg-gray-200 font-bold min-h-[40px] min-w-[40px]">-</button>
+            <span class="px-4 font-bold text-sm" aria-live="polite">${item.quantity}</span>
+            <button onclick="updateQuantity('${item.id}', 1)" aria-label="Aumentar cantidad de ${item.name}" class="px-3 py-1 hover:bg-gray-200 font-bold min-h-[40px] min-w-[40px]">+</button>
           </div>
 
-          <button onclick="removeFromCart('${item.id}')" class="px-3 py-2 text-red-700 hover:bg-red-50 border border-red-200 rounded-lg font-semibold text-sm min-h-[44px]">
+          <div class="text-right">
+            <div class="text-sm text-slate-600">Total:</div>
+            <div class="font-bold text-slate-900">${formatMXN(itemTotal)} MXN</div>
+          </div>
+
+          <button onclick="removeFromCart('${item.id}')" aria-label="Eliminar ${item.name} del carrito" class="px-3 py-2 text-red-700 hover:bg-red-50 border border-red-200 rounded-lg font-semibold text-sm">
             Eliminar
           </button>
         </div>
