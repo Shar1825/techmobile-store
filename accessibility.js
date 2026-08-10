@@ -2,18 +2,187 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnText = document.getElementById('btn-text-size');
   const btnContrast = document.getElementById('btn-contrast');
 
-  // Alternar tamaño de texto
+  const STORAGE_KEYS = {
+    textSize: 'techmobile_a11y_text_size',
+    contrast: 'techmobile_a11y_contrast'
+  };
+
+  function getAnnouncer() {
+    let announcer = document.getElementById('a11y-announcer');
+
+    if (!announcer) {
+      announcer = document.createElement('div');
+      announcer.id = 'a11y-announcer';
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.setAttribute('aria-atomic', 'true');
+      announcer.className = 'sr-only';
+      document.body.appendChild(announcer);
+    }
+
+    return announcer;
+  }
+
+  function announce(message) {
+    const announcer = getAnnouncer();
+    announcer.textContent = '';
+    setTimeout(() => {
+      announcer.textContent = message;
+    }, 50);
+  }
+
+  function applyTextSize(enabled) {
+    document.documentElement.classList.toggle('text-lg', enabled);
+    localStorage.setItem(STORAGE_KEYS.textSize, enabled ? 'on' : 'off');
+
+    if (btnText) {
+      btnText.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      btnText.setAttribute(
+        'aria-label',
+        enabled ? 'Desactivar texto grande' : 'Activar texto grande'
+      );
+    }
+  }
+
+  function applyContrast(enabled) {
+    document.body.classList.toggle('a11y-high-contrast', enabled);
+    localStorage.setItem(STORAGE_KEYS.contrast, enabled ? 'on' : 'off');
+
+    if (btnContrast) {
+      btnContrast.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      btnContrast.setAttribute(
+        'aria-label',
+        enabled ? 'Desactivar alto contraste' : 'Activar alto contraste'
+      );
+    }
+  }
+
+  function injectAccessibilityStyles() {
+    if (document.getElementById('a11y-dynamic-styles')) return;
+
+    const style = document.createElement('style');
+    style.id = 'a11y-dynamic-styles';
+    style.textContent = `
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .a11y-high-contrast {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+      }
+
+      .a11y-high-contrast main,
+      .a11y-high-contrast nav,
+      .a11y-high-contrast header,
+      .a11y-high-contrast section,
+      .a11y-high-contrast article,
+      .a11y-high-contrast aside,
+      .a11y-high-contrast footer,
+      .a11y-high-contrast form,
+      .a11y-high-contrast div {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+      }
+
+      .a11y-high-contrast a,
+      .a11y-high-contrast h1,
+      .a11y-high-contrast h2,
+      .a11y-high-contrast h3,
+      .a11y-high-contrast h4,
+      .a11y-high-contrast h5,
+      .a11y-high-contrast h6,
+      .a11y-high-contrast p,
+      .a11y-high-contrast span,
+      .a11y-high-contrast label,
+      .a11y-high-contrast li,
+      .a11y-high-contrast strong,
+      .a11y-high-contrast small {
+        color: #ffffff !important;
+      }
+
+      .a11y-high-contrast a {
+        text-decoration: underline !important;
+      }
+
+      .a11y-high-contrast button {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #ffffff !important;
+      }
+
+      .a11y-high-contrast input,
+      .a11y-high-contrast select,
+      .a11y-high-contrast textarea {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        border: 2px solid #ffffff !important;
+      }
+
+      .a11y-high-contrast input::placeholder,
+      .a11y-high-contrast textarea::placeholder {
+        color: #d1d5db !important;
+      }
+
+      .a11y-high-contrast .cart-badge {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #f59e0b !important;
+        outline-offset: 3px !important;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  function restorePreferences() {
+    const savedTextSize = localStorage.getItem(STORAGE_KEYS.textSize) === 'on';
+    const savedContrast = localStorage.getItem(STORAGE_KEYS.contrast) === 'on';
+
+    applyTextSize(savedTextSize);
+    applyContrast(savedContrast);
+  }
+
+  injectAccessibilityStyles();
+  restorePreferences();
+  getAnnouncer();
+
   if (btnText) {
+    btnText.setAttribute('type', 'button');
+    btnText.setAttribute('aria-pressed', 'false');
+    btnText.setAttribute('aria-label', 'Activar texto grande');
+
     btnText.addEventListener('click', () => {
-      document.body.classList.toggle('text-lg');
+      const enabled = !document.documentElement.classList.contains('text-lg');
+      applyTextSize(enabled);
+      announce(enabled ? 'Texto grande activado' : 'Texto grande desactivado');
     });
   }
 
-  // Alternar alto contraste
   if (btnContrast) {
+    btnContrast.setAttribute('type', 'button');
+    btnContrast.setAttribute('aria-pressed', 'false');
+    btnContrast.setAttribute('aria-label', 'Activar alto contraste');
+
     btnContrast.addEventListener('click', () => {
-      document.body.classList.toggle('invert');
-      document.body.classList.toggle('bg-black');
+      const enabled = !document.body.classList.contains('a11y-high-contrast');
+      applyContrast(enabled);
+      announce(enabled ? 'Alto contraste activado' : 'Alto contraste desactivado');
     });
   }
 });

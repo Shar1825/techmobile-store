@@ -1,47 +1,95 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const passwordInput = document.getElementById('password') || document.getElementById('reg-password');
-  const reqContainer = document.getElementById('pwd-req') || document.getElementById('reg-pwd-req');
-
-  if (!passwordInput || !reqContainer) return;
-
-  // Reemplazar texto estático por una lista interactiva de verificación
-  reqContainer.innerHTML = `
-    <div class="mt-2 text-xs space-y-1.5" id="password-rules">
-      <p id="rule-length" class="text-slate-500 flex items-center gap-2">
-        <span class="status-icon">⚪</span> Mínimo 8 caracteres
-      </p>
-      <p id="rule-upper" class="text-slate-500 flex items-center gap-2">
-        <span class="status-icon">⚪</span> Al menos 1 letra mayúscula
-      </p>
-      <p id="rule-symbol" class="text-slate-500 flex items-center gap-2">
-        <span class="status-icon">⚪</span> Al menos 1 símbolo (@, #, $, etc.)
-      </p>
-    </div>
-  `;
+  const passwordInput = document.getElementById('password');
+  const registerForm = document.getElementById('register-form');
 
   const ruleLength = document.getElementById('rule-length');
-  const ruleUpper = document.getElementById('rule-upper');
+  const ruleUppercase = document.getElementById('rule-uppercase');
   const ruleSymbol = document.getElementById('rule-symbol');
 
-  passwordInput.addEventListener('input', (e) => {
-    const val = e.target.value;
+  function updateRule(element, isValid) {
+    if (!element) return;
 
-    const hasLength = val.length >= 8;
-    const hasUpper = /[A-Z]/.test(val);
-    const hasSymbol = /[!@#$%^&*(),.?":{}|<>]/.test(val);
+    const icon = element.querySelector('.rule-icon');
 
-    updateRule(ruleLength, hasLength, 'Mínimo 8 caracteres');
-    updateRule(ruleUpper, hasUpper, 'Al menos 1 letra mayúscula');
-    updateRule(ruleSymbol, hasSymbol, 'Al menos 1 símbolo (@, #, $, etc.)');
-  });
-
-  function updateRule(element, isPassed, label) {
-    if (isPassed) {
-      element.className = 'text-green-700 font-semibold flex items-center gap-2';
-      element.innerHTML = `<span class="text-green-600 font-bold">✓</span> ${label}`;
+    if (isValid) {
+      element.classList.remove('text-slate-500');
+      element.classList.add('text-green-600', 'font-medium');
+      if (icon) icon.textContent = '✔';
     } else {
-      element.className = 'text-slate-500 flex items-center gap-2';
-      element.innerHTML = `<span>⚪</span> ${label}`;
+      element.classList.remove('text-green-600', 'font-medium');
+      element.classList.add('text-slate-500');
+      if (icon) icon.textContent = '○';
     }
+  }
+
+  function updatePasswordStyles(isValid, hasTyped) {
+    if (!passwordInput) return;
+
+    passwordInput.classList.remove(
+      'border-gray-300',
+      'border-red-500',
+      'border-green-500',
+      'focus:ring-red-500',
+      'focus:ring-green-500',
+      'focus:ring-blue-800'
+    );
+
+    if (!hasTyped) {
+      passwordInput.classList.add('border-gray-300', 'focus:ring-blue-800');
+      return;
+    }
+
+    if (isValid) {
+      passwordInput.classList.add('border-green-500', 'focus:ring-green-500');
+    } else {
+      passwordInput.classList.add('border-red-500', 'focus:ring-red-500');
+    }
+  }
+
+  function validatePasswordLive(value) {
+    const hasMinLength = value.length >= 8;
+    const hasUppercase = /[A-ZÁÉÍÓÚÑ]/.test(value);
+    const hasSymbol = /[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ]/.test(value);
+
+    updateRule(ruleLength, hasMinLength);
+    updateRule(ruleUppercase, hasUppercase);
+    updateRule(ruleSymbol, hasSymbol);
+
+    const isValid = hasMinLength && hasUppercase && hasSymbol;
+    updatePasswordStyles(isValid, value.length > 0);
+
+    return isValid;
+  }
+
+  if (passwordInput) {
+    passwordInput.addEventListener('input', (e) => {
+      validatePasswordLive(e.target.value);
+    });
+
+    passwordInput.addEventListener('blur', (e) => {
+      validatePasswordLive(e.target.value);
+    });
+  }
+
+  if (registerForm && passwordInput) {
+    registerForm.addEventListener('submit', (e) => {
+      const email = document.getElementById('email').value.trim();
+      const isValid = validatePasswordLive(passwordInput.value);
+
+      if (!isValid) {
+        e.preventDefault();
+        passwordInput.focus();
+        alert('La contraseña no cumple con los requisitos mínimos.');
+        return;
+      }
+
+      e.preventDefault();
+
+      if (typeof setLoggedInUser === 'function') {
+        setLoggedInUser(email);
+      }
+
+      window.location.href = 'index.html';
+    });
   }
 });

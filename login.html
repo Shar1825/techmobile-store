@@ -6,166 +6,114 @@
   <title>Iniciar Sesión - TechMobile Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center p-4">
+<body class="bg-gray-100 font-sans min-h-screen">
 
-  <main class="w-full max-w-md bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
-    
-    <header class="bg-slate-900 text-white p-3 flex justify-between items-center text-xs" aria-label="Herramientas de Accesibilidad">
-      <span class="font-medium">♿ ACCESIBILIDAD</span>
-      <div class="flex gap-2">
-        <button id="btn-text-size" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]">A+</button>
-        <button id="btn-contrast" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]">◐</button>
+  <nav class="bg-white border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-10">
+      <a href="index.html" class="text-2xl font-bold text-blue-900">TechMobile Store</a>
+
+      <div class="hidden md:flex items-center gap-8 text-slate-700 font-medium">
+        <a href="index.html" data-nav="inicio" class="hover:text-blue-900 transition">Inicio</a>
+        <a href="catalogo.html" data-nav="tienda" class="hover:text-blue-900 transition">Tienda</a>
+        <a href="historial.html" data-nav="compras" class="hover:text-blue-900 transition">Mis Compras</a>
+        <a href="ayuda.html" data-nav="ayuda" class="hover:text-blue-900 transition">Ayuda</a>
       </div>
-    </header>
+    </div>
 
-    <div class="p-6">
-      <div class="text-center mb-6">
-        <a href="index.html" class="text-2xl font-bold text-blue-900 inline-block">TechMobile Store</a>
-        <p class="text-slate-600 text-sm mt-1">Tecnología sin barreras para tu día a día.</p>
-      </div>
+    <div class="flex items-center gap-6">
+      <a href="carrito.html" data-nav="carrito" class="relative text-slate-700 hover:text-blue-900 transition text-xl" aria-label="Carrito">
+        🛒
+        <span class="cart-badge absolute -top-2 -right-3 bg-blue-800 text-white text-xs font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center">
+          0
+        </span>
+      </a>
 
-      <form action="index.html" method="GET" class="space-y-4">
-        <div>
-          <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Correo Electrónico</label>
-          <input type="email" id="email" required placeholder="ejemplo@correo.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-700 focus:ring-2 focus:ring-blue-700 outline-none text-gray-800" />
+      <a href="login.html" data-auth-link class="text-blue-900 font-semibold hover:underline">
+        Iniciar Sesión
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+  <section class="flex items-center justify-center px-4 py-10">
+    <main class="w-full max-w-md bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+      
+      <header class="bg-slate-900 text-white p-3 flex justify-between items-center text-xs" aria-label="Herramientas de Accesibilidad">
+        <span class="font-medium">♿ ACCESIBILIDAD</span>
+        <div class="flex gap-2">
+          <button id="btn-text-size" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]" type="button">A+</button>
+          <button id="btn-contrast" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]" type="button">◐</button>
+        </div>
+      </header>
+
+      <div class="p-6">
+        <div class="text-center mb-6">
+          <h1 class="text-2xl font-bold text-blue-900">TechMobile Store</h1>
+          <p class="text-slate-600 text-sm mt-1">Tecnología sin barreras para tu día a día.</p>
         </div>
 
-        <!-- Campo Contraseña con Prevención de Errores (Evaluación UX Punto 1) -->
-        <div>
-          <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Contraseña</label>
-          <input type="password" id="password" required aria-describedby="pwd-req" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-700 focus:ring-2 focus:ring-blue-700 outline-none text-gray-800" />
-          <p id="pwd-req" class="text-xs text-slate-500 mt-1.5 flex items-center gap-1">
-            <span>ℹ️</span> Mínimo 8 caracteres, 1 mayúscula y 1 símbolo.
-          </p>
-        </div>
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              Correo Electrónico
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="ejemplo@correo.com"
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-800"
+            >
+          </div>
 
-        <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-lg focus:ring-4 focus:ring-blue-400 min-h-[44px]">
-          Iniciar Sesión ➔
-        </button>
-      </form>
+          <div>
+            <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+              Contraseña
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              aria-describedby="pwd-req"
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-800"
+            >
+          </div>
 
-      <div class="mt-4 text-center">
-        <a href="#" class="text-sm text-blue-900 underline font-medium">¿Olvidaste tu contraseña?</a>
-      </div>
+          <button
+            type="submit"
+            class="w-full bg-blue-800 text-white py-3 rounded-lg font-semibold hover:bg-blue-900 transition"
+          >
+            Iniciar Sesión ➔
+          </button>
 
-      <div class="mt-6 border-t pt-4">
-        <a href="registro.html" class="block text-center w-full border border-slate-900 text-slate-900 font-semibold py-2.5 px-4 rounded-lg hover:bg-slate-50 min-h-[44px]">
+          <div class="text-center">
+            <a href="#" class="text-blue-900 underline text-sm">¿Olvidaste tu contraseña?</a>
+          </div>
+        </form>
+
+        <hr class="my-6">
+
+        <a
+          href="registro.html"
+          class="block w-full text-center border border-slate-900 text-slate-900 py-3 rounded-lg font-medium hover:bg-slate-50 transition"
+        >
           Crear Cuenta
         </a>
       </div>
-    </div>
-  </main>
-
-</body>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Carrito - TechMobile Store</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 text-slate-800 font-sans min-h-screen flex flex-col">
-
-  <!-- Encabezado de Navegación -->
-  <header class="bg-white border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <span class="text-xl font-bold text-blue-900">TechMobile Store</span>
-      <nav aria-label="Navegación principal">
-        <ul class="flex gap-6 text-sm font-medium">
-          <li><a href="index.html" class="py-2 text-slate-600 hover:text-blue-900">Inicio</a></li>
-          <li><a href="catalogo.html" class="py-2 text-blue-900 font-bold border-b-4 border-blue-900" aria-current="page">Tienda</a></li>
-          <li><a href="#" class="py-2 text-slate-600 hover:text-blue-900">Ofertas</a></li>
-          <li><a href="#" class="py-2 text-slate-600 hover:text-blue-900">Ayuda</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Contenido Carrito -->
-  <main class="max-w-7xl mx-auto px-6 py-8 flex-1 w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
-    
-    <!-- Lista de Artículos -->
-    <section class="lg:col-span-2">
-      <h1 class="text-3xl font-extrabold text-slate-900 mb-6">Tu Carrito</h1>
-
-      <div class="space-y-4">
-        
-        <!-- Ítem 1 -->
-        <article class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-xl">📱</div>
-            <div>
-              <h2 class="font-bold text-slate-900">TechPhone Pro Max</h2>
-              <p class="text-xs text-slate-500">Color: Azul Cobalto | 256GB</p>
-              <p class="font-bold text-slate-900 mt-1">$899.900 COP</p>
-            </div>
-          </div>
-
-          <!-- Acción Eliminar Corregida (Punto 2 de UX: Icono + Texto + Target amplio) -->
-          <button class="flex items-center gap-1.5 px-3 py-2 text-red-700 hover:bg-red-50 border border-red-200 rounded-lg font-semibold text-sm transition-colors min-h-[44px]" aria-label="Eliminar TechPhone Pro Max del carrito">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-            <span>Eliminar</span>
-          </button>
-        </article>
-
-        <!-- Ítem 2 -->
-        <article class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-xl">🎧</div>
-            <div>
-              <h2 class="font-bold text-slate-900">Audífonos Comfort-X</h2>
-              <p class="text-xs text-slate-500">Cancelación de ruido activa</p>
-              <p class="font-bold text-slate-900 mt-1">$120.500 COP</p>
-            </div>
-          </div>
-
-          <!-- Acción Eliminar Corregida -->
-          <button class="flex items-center gap-1.5 px-3 py-2 text-red-700 hover:bg-red-50 border border-red-200 rounded-lg font-semibold text-sm transition-colors min-h-[44px]" aria-label="Eliminar Audífonos Comfort-X del carrito">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-            <span>Eliminar</span>
-          </button>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Resumen de Compra -->
-    <aside class="bg-white p-6 rounded-xl border border-gray-200 h-fit">
-      <h2 class="text-xl font-bold text-slate-900 mb-4">Resumen</h2>
-      <div class="space-y-2 text-sm text-slate-600 mb-4">
-        <div class="flex justify-between">
-          <span>Subtotal</span>
-          <span class="font-semibold text-slate-900">$1.020.400 COP</span>
-        </div>
-        <div class="flex justify-between text-green-700 font-semibold">
-          <span>Envío</span>
-          <span>Gratis</span>
-        </div>
-      </div>
-      <div class="border-t pt-3 flex justify-between items-center mb-6">
-        <span class="text-base font-bold text-slate-900">Total</span>
-        <span class="text-xl font-black text-blue-900">$1.020.400 COP</span>
-      </div>
-      <button class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-lg min-h-[44px]">
-        Proceder al Pago ➔
-      </button>
-    </aside>
-
-  </main>
-
-  <footer class="bg-slate-900 text-slate-300 py-6 text-center text-sm border-t border-slate-800">
-    <p>© 2026 TechMobile Store - Tienda de Celulares Accesible.</p>
-  </footer>
-
-</body>
-<script src="accessibility.js"></script>
-  <script src="store.js"></script>
+    </main>
+  </section>
+  <script src="accessibility.js"></script>
   <script src="validation.js"></script>
-
-
+    <script>
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    localStorage.setItem('techmobile_logged_in', 'true');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
 </html>
