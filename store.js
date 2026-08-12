@@ -237,3 +237,16 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveNav();
   renderCartPage();
 });
+
+function saveAccessibilityPreferences(preferences) {
+  localStorage.setItem('techmobile_accessibility_preferences', JSON.stringify(preferences));
+}
+
+function getAccessibilityPreferences() {
+  return JSON.parse(localStorage.getItem('techmobile_accessibility_preferences')) || {
+    screenReaderOptimized: false,
+    highContrastDefault: false,
+    readingMode: false,
+    underlineLinks: false
+  };
+}

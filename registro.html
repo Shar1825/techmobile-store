@@ -29,13 +29,18 @@
   <section class="flex items-center justify-center px-4 py-10">
     <main class="w-full max-w-lg bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
       
-      <header class="bg-slate-900 text-white p-3 flex justify-between items-center text-xs" aria-label="Herramientas de Accesibilidad">
-        <span class="font-medium">♿ ACCESIBILIDAD</span>
-        <div class="flex gap-2">
-          <button id="btn-text-size" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]" type="button">A+</button>
-          <button id="btn-contrast" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px]" type="button">◐</button>
-        </div>
-      </header>
+      <header class="bg-slate-900 text-white p-3 flex flex-col md:flex-row md:justify-between md:items-center gap-3 text-xs" aria-label="Herramientas de Accesibilidad">
+  <span class="font-medium">♿ ACCESIBILIDAD</span>
+
+  <div class="flex gap-2 flex-wrap">
+    <button id="btn-text-size" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px] hover:bg-slate-600 transition" type="button" aria-label="Activar texto grande" aria-pressed="false">A+</button>
+    <button id="btn-contrast" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] min-w-[36px] hover:bg-slate-600 transition" type="button" aria-label="Activar alto contraste" aria-pressed="false">◐</button>
+    <button id="btn-reading-mode" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] hover:bg-slate-600 transition" type="button" aria-label="Activar modo lectura" aria-pressed="false">Leer</button>
+    <button id="btn-underline-links" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] hover:bg-slate-600 transition" type="button" aria-label="Activar subrayado de enlaces" aria-pressed="false">Links</button>
+    <button id="btn-reset-a11y" class="px-3 py-1 bg-slate-700 rounded text-xs min-h-[36px] hover:bg-slate-600 transition" type="button" aria-label="Restablecer preferencias de accesibilidad">Reset</button>
+  </div>
+</header>
+
 
       <div class="p-6">
         <div class="text-center mb-6">
@@ -106,20 +111,21 @@
           </div>
 
           <fieldset class="border border-gray-200 rounded-lg p-4">
-            <legend class="text-sm font-bold text-slate-700 px-2">Preferencias de Asistencia (Opcional)</legend>
+  <legend class="text-sm font-bold text-slate-700 px-2">Preferencias de Asistencia (Opcional)</legend>
 
-            <div class="space-y-3 mt-2">
-              <label class="flex items-center gap-3 text-sm text-slate-700">
-                <input type="checkbox" name="lector" class="w-4 h-4">
-                <span>Optimizar para Lector de Pantalla</span>
-              </label>
+  <div class="space-y-3 mt-2">
+    <label class="flex items-center gap-3 text-sm text-slate-700">
+      <input type="checkbox" id="pref-screen-reader" name="lector" class="w-4 h-4">
+      <span>Optimizar para Lector de Pantalla</span>
+    </label>
 
-              <label class="flex items-center gap-3 text-sm text-slate-700">
-                <input type="checkbox" name="contraste" class="w-4 h-4">
-                <span>Activar Alto Contraste por Defecto</span>
-              </label>
-            </div>
-          </fieldset>
+    <label class="flex items-center gap-3 text-sm text-slate-700">
+      <input type="checkbox" id="pref-high-contrast" name="contraste" class="w-4 h-4">
+      <span>Activar Alto Contraste por Defecto</span>
+    </label>
+  </div>
+</fieldset>
+
 
           <button
             type="submit"
@@ -139,8 +145,43 @@
 
 
   <script src="accessibility.js"></script>
-<script src="validation.js"></script>
 <script src="store.js"></script>
+<script src="validation.js"></script>
+<script>
+  const registerForm = document.getElementById('register-form');
+
+  if (registerForm) {
+    registerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const hasMinLength = password.length >= 8;
+      const hasUppercase = /[A-ZÁÉÍÓÚÑ]/.test(password);
+      const hasSymbol = /[^A-Za-z0-9ÁÉÍÓÚáéíóúÑñ]/.test(password);
+
+      if (!hasMinLength || !hasUppercase || !hasSymbol) {
+        alert('La contraseña no cumple con los requisitos mínimos.');
+        return;
+      }
+
+      const screenReaderOptimized = document.getElementById('pref-screen-reader').checked;
+      const highContrastDefault = document.getElementById('pref-high-contrast').checked;
+
+      setLoggedInUser(email);
+
+      saveAccessibilityPreferences({
+        screenReaderOptimized,
+        highContrastDefault,
+        readingMode: false,
+        underlineLinks: false
+      });
+
+      window.location.href = 'index.html';
+    });
+  }
+</script>
 
 </body>
 </html>
